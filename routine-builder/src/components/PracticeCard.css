@@ -1,0 +1,50 @@
+.practice-card {
+    display: flex;
+    align-items: stretch;
+    background-color: lightblue;
+    border: 2px solid #222;
+    border-radius: 20px;
+    overflow: hidden;
+    min-height: 80px;
+    max-width: 300px;
+}
+
+.practice-card-info {
+    /* pushes handle to right */
+    flex:1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    padding: 12px 16px;
+}
+
+.practice-card-handle {
+    min-width: 56px;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    /* dotted divider line */
+    border-left: 2px dashed #222;
+    color: inherit;
+    cursor: grab;
+    /* stops hijinkery when scrolling */
+    touch-action: none; 
+}
+
+/* while moving card, show grabbing cursor */
+.practice-card-handle:active {
+    cursor: grabbing;
+}
+
+
+.practice-card-name {
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.practice-card-time {
+    font-size: 1.25rem;
+}
+
