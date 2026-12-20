@@ -4,9 +4,8 @@
 // wipe the old index.html and assets/ content
 // replace with the new build
 
-import * as ftp from "basic-ftp";
+import SftpClient from "ssh2-sftp-client";
 import {execSync} from "node:child_process";
-import { stderr } from "node:process";
 
 const {FTP_HOST, FTP_USER, FTP_PASS, REMOTE_DIR = "public_html"} = process.env;
 
@@ -15,29 +14,33 @@ async function deploy() {
     execSync("npm run build");
 
     // create sftp connection
-    const client = new ftp.Client();
-    client.ftp.verbose = true;
+    const client = new SftpClient();
 
     try {
-        await client.access({
+        await client.connect({
             host: FTP_HOST,
-            user: FTP_USER,
+            port: 22,
+            username: FTP_USER,
             password: FTP_PASS,
-            secure: true
         });
 
-        await client.ensureDir(REMOTE_DIR); // make sure the path exists
 
         // remove old files
-        await client.removeDir("assets").catch(() => {stderr("Failed to remove assets/")});
-        await client.remove("index.html").catch(() => {stderr("Failed to remove index.html")});
+        if (await client.exists(`${REMOTE_DIR}/assets`)) {
+            await client.rmdir(`${REMOTE_DIR}/assets`, true); // recursive rm
+        }
 
+        if (await client.exists(`${REMOTE_DIR}/index.html`)) {
+            await client.delete(`${REMOTE_DIR}/index.html`);
+        }
+
+    
         // deploy new files
-        await client.uploadFromDir("dist");
+        await client.uploadDir("dist", REMOTE_DIR);
         console.log("Deployed files");
 
     } finally {
-        client.close(); // cleanup
+        client.end(); // cleanup
     }
 }
 
