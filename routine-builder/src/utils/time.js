@@ -4,6 +4,7 @@
  * @returns time formatted as "00:00" (hh:mm)
  */
 export function formatTime(seconds) {
+    console.log(seconds);
     const m = Math.floor(seconds / 60); // convert to minutes, round down
     const s = seconds % 60; // remainder 
 

@@ -1,7 +1,7 @@
 .practice-card {
     display: flex;
     align-items: stretch;
-    background-color: lightblue;
+    background-color: var(--card-colour);
     border: 2px solid #222;
     border-radius: 20px;
     overflow: hidden;
@@ -47,6 +47,8 @@
 .practice-card-handle:active {
     cursor: grabbing;
 }
+
+/*  */
 
 
 .practice-card-name {

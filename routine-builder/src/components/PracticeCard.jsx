@@ -1,6 +1,6 @@
 import "./PracticeCard.css";
 import handleIcon from "../assets/handle.svg";
-import formatTime from "../utils/time";
+import {formatTime} from "../utils/time";
 
 // item object must contain
 // item.id
@@ -10,10 +10,10 @@ import formatTime from "../utils/time";
 
 export default function PracticeCard({ item, onEdit, handleProperties }) {
   return (
-    <div className="practice-card" style={{ "--card-colour": item.colour }}>
+    <div className="practice-card" style={{ '--card-colour': item.colour }}>
       <div className="practice-card-info">
         <span className="practice-card-name">{item.name}</span>
-        <span className="practice-card-time">{formatTime(item.time)}</span>
+        <span className="practice-card-time">{formatTime(item.seconds)}</span>
       </div>
 
       <button className="practice-card-edit" onClick={() => onEdit(item.id)}>

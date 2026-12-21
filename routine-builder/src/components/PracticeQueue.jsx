@@ -61,7 +61,7 @@ export default function PracticeQueue({ items, onReorder, onEdit }) {
     }),
   );
 
-  // inline func- when user stops dragging the card
+  // inline func- when user stops dragging the card, fire this 
   function handleDragEnd(event) {
     const { active, over } = event;
     if (!over || active.id == over.id) return;

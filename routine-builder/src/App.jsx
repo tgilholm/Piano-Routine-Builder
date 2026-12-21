@@ -5,10 +5,10 @@ import PracticeQueue from "./components/PracticeQueue";
 import HomeScreen from "./screens/HomeScreen";
 
 const defaultRoutine = [
-    {id: 1, name: 'Warmup', seconds: 180, color: '#d0bfff'},
-    {id: 2, name: 'Scales', seconds: 180, color: '#ffc9c9'},
-    {id: 3, name: 'Arpeggios', seconds: 120, color: '#a5d8ff'},
-    {id: 4, name: 'Repertoire', seconds: 600, color: '#ffec99'},
+    {id: 1, name: 'Warmup', seconds: 180, colour: '#d0bfff'},
+    {id: 2, name: 'Scales', seconds: 180, colour: '#ffc9c9'},
+    {id: 3, name: 'Arpeggios', seconds: 120, colour: '#a5d8ff'},
+    {id: 4, name: 'Repertoire', seconds: 600, colour: '#ffec99'},
 ];
 
 function loadRoutine() {
