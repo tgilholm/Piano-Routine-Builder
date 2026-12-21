@@ -47,7 +47,7 @@ function SortableCard({ item, onEdit }) {
       <PracticeCard
         item={item}
         onEdit={onEdit}
-        handleProps={{ ...attributes, ...listeners }}
+        handleProperties={{ ...attributes, ...listeners }}
       />
     </div>
   );

@@ -25,7 +25,7 @@ export default function PracticeCard({ item, onEdit, handleProperties }) {
         aria-label={`Reorder ${item.name}`}
         {...handleProperties} // external properties
       >
-        <img src={handleIcon} width="24" height="24"></img>
+        <img src={handleIcon} width="24" height="24" draggable={false}></img>
       </button>
     </div>
   );

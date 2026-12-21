@@ -48,7 +48,11 @@
     cursor: grabbing;
 }
 
-/*  */
+/* stop pointer dragging image around */
+.practice-card-handle img {
+    pointer-events: none;
+    user-select: none;
+}
 
 
 .practice-card-name {
