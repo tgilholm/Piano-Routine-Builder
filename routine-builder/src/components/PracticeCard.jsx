@@ -8,7 +8,7 @@ import formatTime from "../utils/time";
 // item.name: the readable name of the item
 // item.time: the time allocation in seconds, to be formatted with formatTime
 
-export default function PracticeCard({ item, onEdit, handleProps }) {
+export default function PracticeCard({ item, onEdit, handleProperties }) {
   return (
     <div className="practice-card" style={{ "--card-colour": item.colour }}>
       <div className="practice-card-info">
@@ -23,7 +23,7 @@ export default function PracticeCard({ item, onEdit, handleProps }) {
       <button
         className="practice-card-handle"
         aria-label={`Reorder ${item.name}`}
-        handleProps
+        {...handleProperties} // external properties
       >
         <img src={handleIcon} width="24" height="24"></img>
       </button>
