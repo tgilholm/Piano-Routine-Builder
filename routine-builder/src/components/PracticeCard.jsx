@@ -1,16 +1,30 @@
 import "./PracticeCard.css";
-import handleIcon from '../assets/handle.svg';
+import handleIcon from "../assets/handle.svg";
+import formatTime from "../utils/time";
 
-export default function PracticeCard() {
+// item object must contain
+// item.id
+// item.colour: in css property notation
+// item.name: the readable name of the item
+// item.time: the time allocation in seconds, to be formatted with formatTime
+
+export default function PracticeCard({ item, onEdit, handleProps }) {
   return (
-    // elements inside practice block
-    <div className="practice-card">
+    <div className="practice-card" style={{ "--card-colour": item.colour }}>
       <div className="practice-card-info">
-        <span className="practice-card-name">Scales</span>
-        <span className="practice-card-time">03:00</span>
+        <span className="practice-card-name">{item.name}</span>
+        <span className="practice-card-time">{formatTime(item.time)}</span>
       </div>
 
-      <button className="practice-card-handle">
+      <button className="practice-card-edit" onClick={() => onEdit(item.id)}>
+        Edit
+      </button>
+
+      <button
+        className="practice-card-handle"
+        aria-label={`Reorder ${item.name}`}
+        handleProps
+      >
         <img src={handleIcon} width="24" height="24"></img>
       </button>
     </div>

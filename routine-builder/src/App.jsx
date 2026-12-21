@@ -1,5 +1,6 @@
 //import "./App.css";
 import PracticeCard from "./components/PracticeCard";
+import PracticeQueue from "./components/PracticeQueue";
 
 
 export default function App() {
@@ -7,7 +8,7 @@ export default function App() {
     <div>
       <h1>Piano Routine Builder</h1>
 
-      <PracticeCard></PracticeCard>
+      <PracticeQueue></PracticeQueue>
     </div>
   );
 }

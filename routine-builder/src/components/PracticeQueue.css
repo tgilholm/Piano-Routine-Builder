@@ -1,0 +1,6 @@
+.practice-queue {
+    display: flex;
+    flex-direction: column;
+    /* cards shouldn't be too close together */
+    gap: 12px;
+}
