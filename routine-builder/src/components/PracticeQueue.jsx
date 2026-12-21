@@ -75,7 +75,7 @@ export default function PracticeQueue({ items, onReorder, onEdit }) {
     <DndContext
       sensors={sensors}
       collisionDetection={closestCenter}
-      onDragEnd={handleDragEnd}
+      onDragEnd={handleDragEnd /* fires when the card is dropped */} 
     >
       <SortableContext
         items={items.map((i) => i.id)}
