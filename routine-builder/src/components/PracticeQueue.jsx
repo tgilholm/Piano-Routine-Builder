@@ -19,6 +19,11 @@ import {
   useSortable,
 } from "@dnd-kit/sortable";
 
+import {
+    restrictToVerticalAxis,
+    restrictToParentElement
+} from "@dnd-kit/modifiers";
+
 import { CSS } from "@dnd-kit/utilities";
 
 /*
@@ -76,6 +81,7 @@ export default function PracticeQueue({ items, onReorder, onEdit }) {
       sensors={sensors}
       collisionDetection={closestCenter}
       onDragEnd={handleDragEnd /* fires when the card is dropped */} 
+      modifiers={[restrictToVerticalAxis, restrictToParentElement]}
     >
       <SortableContext
         items={items.map((i) => i.id)}
