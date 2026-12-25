@@ -20,11 +20,12 @@ import {
 } from "@dnd-kit/sortable";
 
 import {
-    restrictToVerticalAxis,
-    restrictToParentElement
+  restrictToVerticalAxis,
+  restrictToParentElement,
 } from "@dnd-kit/modifiers";
 
 import { CSS } from "@dnd-kit/utilities";
+import AddBlockCard from "./AddBlockCard";
 
 /*
 wrapper component
@@ -66,7 +67,7 @@ export default function PracticeQueue({ items, onReorder, onEdit }) {
     }),
   );
 
-  // inline func- when user stops dragging the card, fire this 
+  // inline func- when user stops dragging the card, fire this
   function handleDragEnd(event) {
     const { active, over } = event;
     if (!over || active.id == over.id) return;
@@ -80,7 +81,7 @@ export default function PracticeQueue({ items, onReorder, onEdit }) {
     <DndContext
       sensors={sensors}
       collisionDetection={closestCenter}
-      onDragEnd={handleDragEnd /* fires when the card is dropped */} 
+      onDragEnd={handleDragEnd /* fires when the card is dropped */}
       modifiers={[restrictToVerticalAxis, restrictToParentElement]}
     >
       <SortableContext
@@ -88,10 +89,13 @@ export default function PracticeQueue({ items, onReorder, onEdit }) {
         strategy={verticalListSortingStrategy}
       >
         <div className="practice-queue">
-          {items.map((item) => (
-            // sortable card per item
-            <SortableCard key={item.id} item={item} onEdit={onEdit} />
-          ))}
+          <div className="sortable-list">
+            {items.map((item) => (
+              // sortable card per item
+              <SortableCard key={item.id} item={item} onEdit={onEdit} />
+            ))}
+          </div>
+          <AddBlockCard key={null}></AddBlockCard>
         </div>
       </SortableContext>
     </DndContext>
